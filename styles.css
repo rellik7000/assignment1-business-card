@@ -1,0 +1,165 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Centering logic */
+    display: flex;
+    justify-content: center; /* Horizontal center */
+    align-items: center;     /* Vertical center */
+    min-height: 100vh;       /* Takes full height of screen */
+    background-color: #f0f0f0; 
+}
+
+.card-container {
+    perspective: 1000px;
+    /* Ensure the container matches the card size */
+    width: 500px;
+    height: 300px;
+}
+
+.inner-card {
+    position: relative; /* Changed from absolute for better flex behavior */
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    /* Added shadow as per rubric */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+    border-radius: 8px;
+}
+/* Updated hover selector to match your HTML class */
+.card-container:hover .inner-card {
+    transform: rotateY(180deg);
+}
+
+.front-side, .back-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px; /* Requirement [cite: 61, 87] */
+    backface-visibility: hidden;
+    border: solid 1px black; /* Requirement  */
+    
+    /* Center the text/content inside the card */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.front-side {
+    background-color: #666;
+    color: #f4f4f9;
+}
+
+.back-side {
+    background-color: #f4f4f9;
+    color: #666;
+    transform: rotateY(180deg); /* Use rotateY for a side-to-side flip */
+}
+.front-side img {
+    width: 120px;          /* Sets a consistent size */
+    height: 120px;         /* Keeps it square before rounding */
+    object-fit: cover;     /* Prevents the image from stretching */
+    border-radius: 50%;    /* Makes the image a circle */
+    border: 3px solid #fff; /* Adds a nice border around the photo */
+    margin-bottom: 15px;   /* Adds space between the photo and your name */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Subtle depth */
+}
+
+.front-side {
+    background-color: #666;
+    color: #f4f4f9;
+    display: flex;          /* Enables Flexbox for internal content */
+    flex-direction: column; /* Stacks items vertically */
+    justify-content: center;/* Centers content vertically */
+    align-items: center;    /* Centers content horizontally */
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box; /* Ensures padding doesn't break the card size */
+}
+
+a:hover, button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.front-side p, 
+.back-side p, 
+.front-side h1 {
+    margin: 5px 0; /* Reduces the gap between lines of text */
+}
+
+#bio {
+    font-size: 0.9rem;   /* Smaller font for the bio to fit 2-4 lines */
+    line-height: 1.4;    /* Improves readability */
+    margin-bottom: 15px; /* Adds a specific gap before the contact info */
+    padding: 0 10px;     /* Prevents text from touching the side borders */
+}
+
+.front-side, .back-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* This distributes items so the gaps between them are equal */
+    justify-content: space-evenly; 
+    padding: 20px;
+    box-sizing: border-box;
+    height: 100%;
+}
+/* body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+img{
+    height: 175px;
+    width: 150px;
+}
+.card-container{
+    perspective: 1000px;
+}
+
+.card{
+    position: relative;
+    width: 500px;
+    height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.front-side, .back-side{
+    position:absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    border: solid black;
+    text-align: center;
+    
+}
+
+.front-side{
+    background-color: #666;
+    color: #f4f4f9;
+    transform: rotatex(0deg);
+
+}
+
+.back-side{
+    background-color: #f4f4f9;
+    color: #666;
+    transform: rotatex(180deg);
+    text-align: center;
+}
+
+.card-container:hover .card{
+    transform: rotatex(180deg);
+} */
